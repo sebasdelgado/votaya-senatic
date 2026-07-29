@@ -1,12 +1,21 @@
 // app.js — Funciones compartidas del sistema VotaYa
 //
 // ════════════════════════════════════════════════════════════════════════
-//  En este sprint (HU-01 — Login Votante) debes completar las 5
-//  funciones marcadas con TODO. Son las únicas que login.js necesita
-//  para funcionar. El resto de funciones compartidas se irán agregando
-//  en los siguientes sprints, a medida que cada pantalla las requiera.
+//  HU-01 — Login Votante
+//
+//  Este archivo contiene solo las funciones que login.js necesita en
+//  este sprint. El resto se irá agregando en sprints posteriores a
+//  medida que cada pantalla las requiera.
+//
+//  Funciones que debes completar en este sprint:
+//    - obtenerSesion()
+//    - guardarSesion()
+//    - obtenerJSON()
+//    - mostrarAlerta()
+//    - ocultarAlerta()
 // ════════════════════════════════════════════════════════════════════════
 
+// TODO: En backend, reemplazar BASE_URL por la ruta real del servidor PHP
 const BASE_URL = '../datos';
 
 /*
@@ -15,13 +24,12 @@ const BASE_URL = '../datos';
 ║                                                                    ║
 ║  Qué debe hacer:                                                  ║
 ║  Devolver el objeto de sesión guardado en sessionStorage, o null    ║
-║  si no hay ninguna sesión guardada.                                 ║
+║  si no hay ninguna sesión.                                          ║
 ║                                                                    ║
 ║  Cómo hacerlo:                                                     ║
-║  1. Usa sessionStorage.getItem('votaya_usuario') para obtener el    ║
-║     valor guardado (será un string JSON, o null).                   ║
-║  2. Si el valor existe (truthy), conviértelo a objeto con           ║
-║     JSON.parse(). Si es null, devuelve null.                        ║
+║  1. Usa sessionStorage.getItem('votaya_usuario').                   ║
+║  2. Si el valor existe (truthy), conviértelo con JSON.parse().      ║
+║     Si es null, devuelve null.                                      ║
 ║                                                                    ║
 ║  Pista — operador ternario:                                        ║
 ║    condicion ? valorSiVerdadero : valorSiFalso                      ║
@@ -39,8 +47,8 @@ function obtenerSesion() {
 ║  Guardar el objeto "usuario" en sessionStorage como texto JSON.     ║
 ║                                                                    ║
 ║  Cómo hacerlo:                                                     ║
-║  Usa sessionStorage.setItem('votaya_usuario', ...) pasando como     ║
-║  segundo argumento JSON.stringify(usuario).                         ║
+║  Usa sessionStorage.setItem('votaya_usuario', JSON.stringify(       ║
+║  usuario)).                                                         ║
 ╚══════════════════════════════════════════════════════════════════╝
 */
 function guardarSesion(usuario) {
@@ -53,16 +61,15 @@ function guardarSesion(usuario) {
 ║                                                                    ║
 ║  Qué debe hacer:                                                  ║
 ║  Recibir el nombre de un archivo (sin extensión), hacer fetch a    ║
-║  BASE_URL/archivo.json y devolver los datos como objeto/arreglo    ║
-║  de JavaScript. Si algo falla, devolver null.                       ║
+║  BASE_URL/archivo.json y devolver los datos como objeto/arreglo.   ║
+║  Si algo falla, devolver null.                                      ║
 ║                                                                    ║
 ║  Cómo hacerlo:                                                     ║
-║  1. Dentro del try, usa await fetch(`${BASE_URL}/${archivo}.json`). ║
+║  1. Dentro del try: await fetch(`${BASE_URL}/${archivo}.json`).     ║
 ║     Los backticks (`) permiten insertar variables con ${}.          ║
-║  2. Si !respuesta.ok, lanza un error con throw new Error(...).      ║
-║  3. Retorna await respuesta.json() para convertir la respuesta.     ║
-║  4. En el catch, registra el error con console.error(error) y       ║
-║     retorna null.                                                   ║
+║  2. Si !respuesta.ok, lanza error: throw new Error(...).            ║
+║  3. Retorna await respuesta.json().                                 ║
+║  4. En el catch: console.error(error) y retorna null.               ║
 ╚══════════════════════════════════════════════════════════════════╝
 */
 async function obtenerJSON(archivo) {
@@ -78,26 +85,39 @@ async function obtenerJSON(archivo) {
 ║  TODO #4 — Mostrar una alerta en pantalla                         ║
 ║                                                                    ║
 ║  Qué debe hacer:                                                  ║
-║  Buscar un elemento por su id, cambiar su clase y contenido para   ║
-║  mostrar un mensaje de alerta del tipo indicado, y hacerlo         ║
-║  visible.                                                          ║
+║  Buscar un elemento por su id, asignarle las clases Tailwind        ║
+║  correspondientes al tipo de alerta, escribir el mensaje con        ║
+║  icono, y hacerlo visible.                                          ║
 ║                                                                    ║
 ║  Cómo hacerlo:                                                     ║
 ║  1. Busca el elemento con document.getElementById(elementoId).      ║
-║  2. Si no existe (!el), usa return; para no continuar.              ║
-║  3. Cambia el.className a `alerta alerta-${tipo}`.                  ║
-║  4. Cambia el.innerHTML a un <i> con el icono correspondiente       ║
-║     seguido del mensaje. El icono según el tipo:                    ║
+║  2. Si !el, usa return; inmediatamente.                             ║
+║  3. Usa el objeto "variantes" ya definido abajo para obtener las    ║
+║     clases del tipo de alerta.                                      ║
+║  4. Elige el icono según el tipo:                                   ║
 ║       'error'  → 'alert-circle'                                     ║
 ║       'exito'  → 'circle-check'                                     ║
 ║       otro     → 'info-circle'                                      ║
-║     Pista — ternarios anidados:                                     ║
-║       tipo === 'error' ? 'alert-circle' :                           ║
-║       tipo === 'exito' ? 'circle-check' : 'info-circle'             ║
-║  5. Cambia el.style.display a 'flex' para hacerlo visible.          ║
+║  5. Asigna el className completo:                                   ║
+║       `flex items-start gap-2.5 px-4 py-3 rounded-md               ║
+║        text-[13px] mb-4 border ${variantes[tipo] || variantes.error}`║
+║  6. Asigna el innerHTML:                                            ║
+║       `<i class="ti ti-ICONO text-base mt-px shrink-0"></i>        ║
+║        MENSAJE`                                                      ║
+║                                                                    ║
+║  IMPORTANTE — clases Tailwind y concatenación:                      ║
+║  El objeto "variantes" ya tiene las clases de color como strings    ║
+║  completos y estáticos. Tailwind Play CDN NO reconoce clases        ║
+║  armadas por concatenación de strings (ej. 'bg-' + color).          ║
 ╚══════════════════════════════════════════════════════════════════╝
 */
 function mostrarAlerta(elementoId, mensaje, tipo = 'error') {
+  const variantes = {
+    error:  'bg-error-fondo text-error-texto border-error-borde',
+    exito:  'bg-exito-fondo text-exito-texto border-exito-borde',
+    info:   'bg-acento-claro text-acento border-acento-borde',
+    alerta: 'bg-alerta-fondo text-alerta-texto border-alerta-borde',
+  };
   /* TU CÓDIGO AQUÍ */
 }
 
@@ -106,11 +126,16 @@ function mostrarAlerta(elementoId, mensaje, tipo = 'error') {
 ║  TODO #5 — Ocultar una alerta                                     ║
 ║                                                                    ║
 ║  Qué debe hacer:                                                  ║
-║  Buscar un elemento por su id y, si existe, ocultarlo.             ║
+║  Buscar un elemento por su id y, si existe, ocultarlo              ║
+║  agregándole la clase "hidden" de Tailwind (display: none).         ║
 ║                                                                    ║
 ║  Cómo hacerlo:                                                     ║
 ║  1. Busca el elemento con document.getElementById(elementoId).      ║
-║  2. Si existe, cambia su el.style.display a 'none'.                 ║
+║  2. Si existe, usa el.classList.add('hidden').                      ║
+║                                                                    ║
+║  Nota: a diferencia de el.style.display = 'none', classList.add    ║
+║  preserva las demás clases del elemento. Así cuando mostrarAlerta   ║
+║  reemplaza el className completo, no hay conflicto.                  ║
 ╚══════════════════════════════════════════════════════════════════╝
 */
 function ocultarAlerta(elementoId) {
