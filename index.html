@@ -4,191 +4,254 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VotaYa — Ingreso</title>
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/componentes.css" />
-    <link rel="stylesheet" href="css/layout-login.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
-    />
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  TODO #1 — Cargar Tailwind CSS y la configuración del sistema ║
+    ║                                                              ║
+    ║  Agrega DOS etiquetas <script> en este orden exacto:         ║
+    ║                                                              ║
+    ║  1. <script src="https://cdn.tailwindcss.com"></script>      ║
+    ║     Carga el motor de Tailwind CSS desde la CDN. Esto        ║
+    ║     permite usar clases como bg-acento, text-texto-muted,    ║
+    ║     font-titulo, etc. directamente en el HTML.               ║
+    ║                                                              ║
+    ║  2. <script src="js/tailwind-config.js"></script>            ║
+    ║     Carga la configuración personalizada del proyecto:        ║
+    ║     colores, tipografías y radios propios de VotaYa. Sin      ║
+    ║     este archivo, clases como bg-acento o font-titulo no      ║
+    ║     existirían — Tailwind no las conoce por defecto.          ║
+    ║                                                              ║
+    ║  El orden importa: el CDN debe cargarse primero para que      ║
+    ║  tailwind-config.js pueda usar tailwind.config = { ... }.    ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  TODO #2 — Cargar las fuentes tipográficas del proyecto      ║
+    ║                                                              ║
+    ║  Agrega estas 3 etiquetas para cargar Syne y DM Sans desde   ║
+    ║  Google Fonts:                                               ║
+    ║                                                              ║
+    ║  <link rel="preconnect" href="https://fonts.googleapis.com"/>║
+    ║  <link rel="preconnect" href="https://fonts.gstatic.com"     ║
+    ║        crossorigin/>                                         ║
+    ║  <link rel="stylesheet" href="https://fonts.googleapis.com/  ║
+    ║    css2?family=Syne:wght@600;700&family=DM+Sans:ital,        ║
+    ║    wght@0,300;0,400;0,500;1,400&display=swap"/>              ║
+    ║                                                              ║
+    ║  - Syne → font-titulo en tailwind-config.js                  ║
+    ║  - DM Sans → font-cuerpo en tailwind-config.js               ║
+    ║  Las etiquetas preconnect aceleran la carga de las fuentes.  ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  TODO #3 — Cargar la librería de iconos Tabler               ║
+    ║                                                              ║
+    ║  Agrega este <link> para cargar los iconos de Tabler Icons:  ║
+    ║                                                              ║
+    ║  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/  ║
+    ║    @tabler/icons-webfont@latest/tabler-icons.min.css"/>      ║
+    ║                                                              ║
+    ║  Esto permite usar iconos con clases como:                   ║
+    ║    <i class="ti ti-id-badge"></i>                            ║
+    ║    <i class="ti ti-arrow-right"></i>                         ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
   </head>
 
+  <!--
+  ╔════════════════════════════════════════════════════════════════╗
+  ║  TODO #4 — Clases base del <body>                              ║
+  ║                                                              ║
+  ║  Agrega las siguientes clases Tailwind al <body>:              ║
+  ║    class="font-cuerpo bg-fondo text-texto text-base            ║
+  ║           leading-relaxed min-h-screen"                        ║
+  ║                                                              ║
+  ║  Qué hace cada clase:                                         ║
+  ║  - font-cuerpo      → tipografía DM Sans (definida en config) ║
+  ║  - bg-fondo         → fondo gris muy claro (#f8fafc)          ║
+  ║  - text-texto       → color de texto azul oscuro (#0c4a6e)    ║
+  ║  - text-base        → tamaño de fuente 16px                   ║
+  ║  - leading-relaxed  → interlineado 1.625                      ║
+  ║  - min-h-screen     → ocupa al menos toda la altura           ║
+  ╚════════════════════════════════════════════════════════════════╝
+  -->
   <body>
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #1 — Contenedor principal de la pantalla               ║
-    ║                                                              ║
-    ║  Crea un <div> que envuelva TODO el contenido visible de     ║
-    ║  esta pantalla (icono, título, subtítulo, formulario).       ║
-    ║  Atributos exactos:                                           ║
-    ║    class="layout-login"                                       ║
-    ║    style="flex-direction: column"                             ║
-    ║                                                              ║
-    ║  Este div usa la clase .layout-login definida en              ║
-    ║  layout-login.css, que centra su contenido en toda la         ║
-    ║  pantalla. El estilo inline cambia la dirección del flexbox   ║
-    ║  de fila (valor por defecto) a columna, para que el icono,    ║
-    ║  el título y el formulario se apilen verticalmente.           ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
-
 
     <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #2 — Icono circular del sistema                         ║
+    ╔════════════════════════════════════════════════════════════╗
+    ║  TODO #5 — Contenedor principal centrado                    ║
     ║                                                              ║
-    ║  Dentro del contenedor principal, agrega un <div> con:        ║
-    ║    class="doc-icono"                                          ║
+    ║  Crea un <div> que envuelva todo el contenido visible.        ║
+    ║  Clases exactas:                                              ║
+    ║    class="min-h-screen flex flex-col items-center            ║
+    ║           justify-center bg-fondo p-5"                        ║
     ║                                                              ║
-    ║  Dentro de ese div, agrega un <i> con las clases del          ║
-    ║  paquete de iconos Tabler:                                     ║
-    ║    class="ti ti-id-badge"                                     ║
-    ║                                                              ║
-    ║  La clase .doc-icono (definida en layout-login.css) le da     ║
-    ║  forma de cuadrado redondeado, fondo de color de acento y      ║
-    ║  centra el icono dentro. El icono "id-badge" representa una    ║
-    ║  credencial/identificación, coherente con un sistema de        ║
-    ║  votación.                                                     ║
-    ╚══════════════════════════════════════════════════════════════╝
+    ║  Qué hace cada clase:                                         ║
+    ║  - min-h-screen    → ocupa al menos toda la pantalla          ║
+    ║  - flex flex-col   → flexbox en dirección columna             ║
+    ║  - items-center    → centra horizontalmente                   ║
+    ║  - justify-center  → centra verticalmente                     ║
+    ║  - bg-fondo        → fondo gris muy claro                     ║
+    ║  - p-5             → padding de 20px en todos los lados       ║
+    ╚════════════════════════════════════════════════════════════╝
     -->
 
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #3 — Título y subtítulo de la pantalla                  ║
-    ║                                                              ║
-    ║  Agrega dos elementos justo después del icono:                ║
-    ║                                                              ║
-    ║  1. Un <h1> con class="doc-titulo" y el texto: VotaYa         ║
-    ║                                                              ║
-    ║  2. Un <p> con class="doc-subtitulo" y el texto:               ║
-    ║     Ingresa tu número de documento para acceder a las         ║
-    ║     votaciones                                                 ║
-    ║                                                              ║
-    ║  Ambas clases están definidas en layout-login.css y centran    ║
-    ║  el texto, ajustan el tamaño de fuente y el color.             ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
-
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #4 — Contenedor del formulario                          ║
-    ║                                                              ║
-    ║  Crea un <div> que envuelva la alerta, el campo de            ║
-    ║  documento y el botón de ingreso. Atributo exacto:            ║
-    ║    style="width: 100%; max-width: 360px"                      ║
-    ║                                                              ║
-    ║  Este div limita el ancho máximo del formulario en pantallas  ║
-    ║  grandes, mientras que en móviles ocupa todo el ancho          ║
-    ║  disponible (gracias a width: 100%).                           ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
 
       <!--
-      ╔════════════════════════════════════════════════════════════╗
-      ║  TODO #5 — Contenedor de alertas                            ║
-      ║                                                              ║
-      ║  Dentro del formulario, agrega un <div> vacío con:           ║
-      ║    id="alerta-login"                                          ║
-      ║    class="alerta alerta-oculta"                               ║
-      ║                                                              ║
-      ║  Este div empieza oculto (clase .alerta-oculta tiene          ║
-      ║  display: none). La función mostrarAlerta() de app.js          ║
-      ║  cambiará su clase y su contenido por JavaScript cuando        ║
-      ║  ocurra un error o un mensaje informativo. No le escribas      ║
-      ║  ningún texto: debe quedar vacío.                              ║
-      ╚════════════════════════════════════════════════════════════╝
+      ╔══════════════════════════════════════════════════════════╗
+      ║  TODO #6 — Icono del sistema                              ║
+      ║                                                            ║
+      ║  Agrega un <div> con el icono de credencial.               ║
+      ║  Clases exactas del div:                                    ║
+      ║    class="w-[72px] h-[72px] bg-acento rounded-[20px]      ║
+      ║           flex items-center justify-center                  ║
+      ║           text-white text-4xl mb-5"                         ║
+      ║                                                            ║
+      ║  Dentro del div, agrega el icono:                           ║
+      ║    <i class="ti ti-id-badge"></i>                           ║
+      ║                                                            ║
+      ║  Nota: w-[72px] y h-[72px] usan valores arbitrarios        ║
+      ║  entre corchetes — Tailwind los acepta directamente.        ║
+      ╚══════════════════════════════════════════════════════════╝
       -->
 
 
       <!--
-      ╔════════════════════════════════════════════════════════════╗
-      ║  TODO #6 — Campo de número de documento                     ║
-      ║                                                              ║
-      ║  Agrega un <input> con los siguientes atributos EXACTOS:      ║
-      ║    type="text"                                                ║
-      ║    id="numero-documento"                                      ║
-      ║    class="doc-input"                                          ║
-      ║    placeholder="Ej: 1005234567"                               ║
-      ║    maxlength="15"                                             ║
-      ║    autocomplete="off"                                         ║
-      ║    value="1005234570"                                         ║
-      ║                                                              ║
-      ║  El atributo value precarga un número de documento de         ║
-      ║  prueba que existe en datos/votantes.json, para que sea más    ║
-      ║  rápido probar el login durante el desarrollo. El id           ║
-      ║  "numero-documento" es el que usará login.js para leer el      ║
-      ║  valor escrito por el usuario.                                 ║
-      ╚════════════════════════════════════════════════════════════╝
+      ╔══════════════════════════════════════════════════════════╗
+      ║  TODO #7 — Título y subtítulo                             ║
+      ║                                                            ║
+      ║  Agrega DOS elementos:                                      ║
+      ║                                                            ║
+      ║  1. <h1> con clases:                                        ║
+      ║       class="font-titulo font-bold text-texto              ║
+      ║              text-[28px] mb-1.5 text-center"               ║
+      ║     Texto: VotaYa                                           ║
+      ║                                                            ║
+      ║  2. <p> con clases:                                         ║
+      ║       class="text-sm text-texto-muted mb-7 text-center"    ║
+      ║     Texto: Ingresa tu número de documento para acceder      ║
+      ║            a las votaciones                                  ║
+      ╚══════════════════════════════════════════════════════════╝
       -->
 
 
       <!--
-      ╔════════════════════════════════════════════════════════════╗
-      ║  TODO #7 — Botón de ingreso                                 ║
-      ║                                                              ║
-      ║  Agrega un <button> con los atributos EXACTOS:                ║
-      ║    id="btn-ingresar"                                          ║
-      ║    class="btn btn-primario btn-bloque"                       ║
-      ║                                                              ║
-      ║  Dentro del botón, agrega:                                     ║
-      ║    1. Un <i class="ti ti-arrow-right"></i> (icono de flecha)  ║
-      ║    2. El texto: Ingresar a votar                               ║
-      ║                                                              ║
-      ║  La clase .btn-bloque hace que el botón ocupe el 100% del      ║
-      ║  ancho disponible. El id "btn-ingresar" es el que usará        ║
-      ║  login.js para escuchar el evento de clic.                     ║
-      ╚════════════════════════════════════════════════════════════╝
+      ╔══════════════════════════════════════════════════════════╗
+      ║  TODO #8 — Contenedor del formulario                      ║
+      ║                                                            ║
+      ║  Crea un <div> con clases:                                  ║
+      ║    class="w-full max-w-[360px]"                             ║
+      ║                                                            ║
+      ║  Este div limita el ancho del formulario a 360px en         ║
+      ║  pantallas grandes, pero ocupa todo el ancho en móvil.      ║
+      ╚══════════════════════════════════════════════════════════╝
       -->
+
+        <!--
+        ╔════════════════════════════════════════════════════════╗
+        ║  TODO #9 — Contenedor de alertas                        ║
+        ║                                                          ║
+        ║  Agrega un <div> vacío con:                               ║
+        ║    id="alerta-login"                                      ║
+        ║    class="hidden"                                         ║
+        ║                                                          ║
+        ║  Empieza oculto con "hidden" (display: none de            ║
+        ║  Tailwind). La función mostrarAlerta() en app.js           ║
+        ║  reemplazará su className completo y le agregará el        ║
+        ║  contenido cuando ocurra un error. No escribas             ║
+        ║  ningún texto dentro.                                      ║
+        ╚════════════════════════════════════════════════════════╝
+        -->
+
+
+        <!--
+        ╔════════════════════════════════════════════════════════╗
+        ║  TODO #10 — Campo de número de documento               ║
+        ║                                                          ║
+        ║  Agrega un <input> con los atributos EXACTOS:             ║
+        ║    type="text"                                            ║
+        ║    id="numero-documento"                                  ║
+        ║    placeholder="Ej: 1005234567"                           ║
+        ║    maxlength="15"                                         ║
+        ║    autocomplete="off"                                     ║
+        ║    value="1005234570"                                     ║
+        ║                                                          ║
+        ║  Clases Tailwind exactas:                                  ║
+        ║    class="w-full bg-white border-2 border-borde           ║
+        ║           rounded-lg px-[18px] py-[14px] text-[22px]     ║
+        ║           font-titulo text-texto text-center              ║
+        ║           tracking-[0.08em] outline-none transition-colors║
+        ║           mb-3 focus:border-acento"                        ║
+        ║                                                          ║
+        ║  IMPORTANTE — clases de interacción:                      ║
+        ║  - focus:border-acento → el borde cambia a color cian     ║
+        ║    cuando el campo está activo. Tailwind genera estas      ║
+        ║    clases en modo Play CDN sin configuración extra.        ║
+        ╚════════════════════════════════════════════════════════╝
+        -->
+
+
+        <!--
+        ╔════════════════════════════════════════════════════════╗
+        ║  TODO #11 — Botón de ingreso                            ║
+        ║                                                          ║
+        ║  Agrega un <button> con:                                  ║
+        ║    id="btn-ingresar"                                      ║
+        ║                                                          ║
+        ║  Clases Tailwind exactas:                                  ║
+        ║    class="inline-flex items-center gap-1.5 px-5 py-2.5   ║
+        ║           rounded-md font-titulo text-[13px] font-bold    ║
+        ║           cursor-pointer border-none transition            ║
+        ║           active:scale-[0.98] no-underline bg-acento      ║
+        ║           text-white hover:bg-acento-hover                ║
+        ║           hover:no-underline w-full justify-center"        ║
+        ║                                                          ║
+        ║  Dentro del botón:                                        ║
+        ║    1. <i class="ti ti-arrow-right"></i>                   ║
+        ║    2. El texto:  Ingresar a votar                          ║
+        ║                                                          ║
+        ║  Nota: active:scale-[0.98] reduce el botón ligeramente    ║
+        ║  al presionarlo, dando retroalimentación táctil.           ║
+        ╚════════════════════════════════════════════════════════╝
+        -->
+
+
+        <!--
+        ╔════════════════════════════════════════════════════════╗
+        ║  TODO #12 — Enlace de acceso para administrador        ║
+        ║                                                          ║
+        ║  Agrega un <p> con clases:                                ║
+        ║    class="text-center mt-4 text-xs text-texto-muted"      ║
+        ║                                                          ║
+        ║  Dentro del <p>:                                          ║
+        ║    - Texto: ¿Eres administrador?                           ║
+        ║    - Un <a> con:                                           ║
+        ║        href="pages/admin-login.html"                      ║
+        ║        class="text-acento hover:underline"                ║
+        ║        texto: Acceso admin                                 ║
+        ╚════════════════════════════════════════════════════════╝
+        -->
 
 
       <!--
-      ╔════════════════════════════════════════════════════════════╗
-      ║  TODO #8 — Enlace de acceso para administrador              ║
-      ║                                                              ║
-      ║  Agrega un <p> con los atributos EXACTOS:                      ║
-      ║    class="texto-centro mt-16"                                 ║
-      ║    style="font-size: 12px; color: var(--texto-muted)"         ║
-      ║                                                              ║
-      ║  Dentro del <p>, escribe el texto:                             ║
-      ║    ¿Eres administrador?                                        ║
-      ║                                                              ║
-      ║  seguido de un <a> con:                                        ║
-      ║    href="pages/admin-login.html"                              ║
-      ║    texto: Acceso admin                                         ║
-      ║                                                              ║
-      ║  Esta pantalla aún no existe — la verás en un sprint           ║
-      ║  posterior del flujo Admin. Por ahora el enlace puede          ║
-      ║  resultar en un error 404, eso es esperado.                    ║
-      ╚════════════════════════════════════════════════════════════╝
+      ╔══════════════════════════════════════════════════════════╗
+      ║  TODO #13 — Enlazar los scripts JavaScript               ║
+      ║                                                            ║
+      ║  Justo antes de cerrar </body>, agrega DOS <script>         ║
+      ║  en este orden exacto:                                      ║
+      ║    <script src="js/app.js"></script>                        ║
+      ║    <script src="js/login.js"></script>                      ║
+      ║                                                            ║
+      ║  El orden importa: app.js define las funciones que          ║
+      ║  login.js necesita. js/app.js también viene vaciado con     ║
+      ║  TODOs — complétalo ANTES de probar login.js.               ║
+      ╚══════════════════════════════════════════════════════════╝
       -->
-
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #9 — Enlazar los scripts JavaScript                     ║
-    ║                                                              ║
-    ║  Justo antes de cerrar </body>, agrega DOS etiquetas <script>  ║
-    ║  en este orden exacto:                                         ║
-    ║                                                              ║
-    ║    <script src="js/app.js"></script>                          ║
-    ║    <script src="js/login.js"></script>                        ║
-    ║                                                              ║
-    ║  El orden importa: app.js define funciones compartidas         ║
-    ║  (obtenerSesion, guardarSesion, obtenerJSON, mostrarAlerta,    ║
-    ║  etc.) que login.js usa. Si invirtieras el orden, login.js     ║
-    ║  intentaría usar funciones que aún no existen y ocurriría      ║
-    ║  un error en la consola. No se usa type="module" porque        ║
-    ║  ninguno de estos archivos usa import/export.                 ║
-    ║                                                              ║
-    ║  NOTA: en este sprint, js/app.js TAMBIÉN viene vaciado con     ║
-    ║  TODOs (las funciones obtenerSesion, guardarSesion,            ║
-    ║  obtenerJSON, mostrarAlerta y ocultarAlerta). Debes            ║
-    ║  completarlas ahí ANTES de poder probar login.js, ya que        ║
-    ║  login.js depende directamente de ellas.                       ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
 
   </body>
 </html>
