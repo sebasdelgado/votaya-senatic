@@ -1,29 +1,31 @@
 // login.js — Lógica de ingreso del votante por número de documento
 
 // ════════════════════════════════════════════════════════════════════════
-//  FLUJO GENERAL DE ESTE ARCHIVO
+//  FLUJO GENERAL
 //
-//  1. El usuario escribe (o ya tiene precargado) su número de documento
-//     y presiona "Ingresar a votar" (o la tecla Enter).
-//  2. Se valida que el campo no esté vacío y que tenga al menos 6
-//     caracteres. Si algo falla, se muestra una alerta y se detiene.
-//  3. Se consulta datos/votantes.json con obtenerJSON().
-//  4. Se busca si el número existe. Si no, alerta de error.
-//     Si sí existe, se guarda la sesión y se redirige a encuestas.html.
-//  5. Al cargar el archivo, si ya hay sesión guardada, se redirige
-//     automáticamente sin mostrar el formulario.
+//  1. Al cargar la página, permitirSoloNumeros() se activa en el campo
+//     para bloquear caracteres no numéricos en tiempo real.
+//  2. El usuario escribe su número y presiona el botón (o Enter).
+//  3. Se oculta cualquier alerta previa.
+//  4. Validaciones secuenciales:
+//     a. Campo vacío → alerta y detener.
+//     b. Solo números (esSoloNumeros) → alerta y detener.
+//     c. Longitud válida (esLongitudDocumentoValida) → alerta y detener.
+//  5. Se consulta datos/votantes.json con obtenerJSON().
+//  6. Si falla la consulta → alerta de servidor y detener.
+//  7. Se busca el documento. Si no existe → alerta y detener.
+//  8. Si existe → guardarSesion() + redirigir a encuestas.html.
+//  9. Al cargar el archivo, si ya hay sesión activa → redirigir
+//     sin mostrar el formulario.
 // ════════════════════════════════════════════════════════════════════════
-
-// TODO: En backend, esta función hará fetch a 'api/login-votante.php'
 
 async function ingresar() {
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #1 — Leer el valor del campo de documento                  ║
-  ║                                                                    ║
-  ║  Obtén el elemento con id "numero-documento", lee su .value y      ║
-  ║  quita espacios con .trim(). Guárdalo en una constante             ║
-  ║  "documento".                                                      ║
+  ║  TODO #1 — Leer y limpiar el valor del campo                     ║
+  ║                                                                  ║
+  ║  Obtén el elemento 'numero-documento', lee su .value y aplica    ║
+  ║  .trim() para quitar espacios. Guárdalo en const "documento".    ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -31,10 +33,9 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #2 — Ocultar alerta previa                                  ║
-  ║                                                                    ║
-  ║  Llama a ocultarAlerta('alerta-login') antes de evaluar nada,      ║
-  ║  para que no quede visible un mensaje de un intento anterior.       ║
+  ║  TODO #2 — Ocultar alerta previa                                 ║
+  ║                                                                  ║
+  ║  Llama a ocultarAlerta('alerta-login') antes de evaluar nada.    ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -42,11 +43,11 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #3 — Validar campo vacío                                    ║
-  ║                                                                    ║
-  ║  Si "documento" está vacío (!documento), muestra la alerta:        ║
-  ║    "Por favor ingresa tu número de documento."                     ║
-  ║  con tipo 'error' y detén la función con return.                   ║
+  ║  TODO #3 — Validar campo vacío                                   ║
+  ║                                                                  ║
+  ║  Si !documento, mostrar alerta:                                   ║
+  ║    'Por favor ingresa tu número de documento.'                    ║
+  ║  y return.                                                       ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -54,25 +55,15 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #4 — Validar longitud mínima                                ║
-  ║                                                                    ║
-  ║  Si documento.length < 6, muestra la alerta:                       ║
-  ║    "El número de documento debe tener al menos 6 caracteres."      ║
-  ║  y detén la función con return.                                     ║
-  ╚══════════════════════════════════════════════════════════════════╝
-  */
-  /* TU CÓDIGO AQUÍ */
-
-
-  // TODO: En backend reemplazar por fetch('api/login-votante.php', ...)
-
-  /*
-  ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #5 — Obtener la lista de votantes                           ║
-  ║                                                                    ║
-  ║  Usa await obtenerJSON('votantes') y guarda el resultado en         ║
-  ║  una constante "votantes".                                          ║
-  ║  obtenerJSON ya agrega .json y la carpeta base (BASE_URL).          ║
+  ║  TODO #4 — Validar que el documento sea solo números             ║
+  ║                                                                  ║
+  ║  Usa esSoloNumeros(documento) (definida en app.js).              ║
+  ║  Si devuelve false, mostrar alerta:                               ║
+  ║    'El número de documento solo debe contener números.'           ║
+  ║  y return.                                                       ║
+  ║                                                                  ║
+  ║  Pista: si esSoloNumeros devuelve false, la condición del if     ║
+  ║  debe ser !esSoloNumeros(documento).                              ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -80,11 +71,12 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #6 — Manejar error de conexión                              ║
-  ║                                                                    ║
-  ║  Si "votantes" es null, muestra la alerta:                          ║
-  ║    "Error al conectar con el servidor. Intenta de nuevo."          ║
-  ║  y detén la función con return.                                     ║
+  ║  TODO #5 — Validar longitud del documento                        ║
+  ║                                                                  ║
+  ║  Usa esLongitudDocumentoValida(documento) (definida en app.js).  ║
+  ║  Si devuelve false, mostrar alerta:                               ║
+  ║    'El número de documento debe tener entre 6 y 15 dígitos.'     ║
+  ║  y return.                                                       ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -92,11 +84,10 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #7 — Buscar el votante por número de documento              ║
-  ║                                                                    ║
-  ║  Usa votantes.find() con una función flecha que compare            ║
-  ║  v.numero_documento === documento.                                  ║
-  ║  Si ninguno coincide, .find() devuelve undefined.                   ║
+  ║  TODO #6 — Consultar lista de votantes                           ║
+  ║                                                                  ║
+  ║  const votantes = await obtenerJSON('votantes')                   ║
+  ║  obtenerJSON ya maneja BASE_URL y la extensión .json.             ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -104,12 +95,11 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #8 — Manejar documento no encontrado                        ║
-  ║                                                                    ║
-  ║  Si "votante" es falsy (undefined), muestra la alerta:             ║
-  ║    "Documento no encontrado. Verifica el número e intenta de       ║
-  ║    nuevo."                                                          ║
-  ║  y detén la función con return.                                     ║
+  ║  TODO #7 — Manejar error de conexión                             ║
+  ║                                                                  ║
+  ║  Si votantes es null, mostrar alerta:                             ║
+  ║    'Error al conectar con el servidor. Intenta de nuevo.'        ║
+  ║  y return.                                                       ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -117,13 +107,37 @@ async function ingresar() {
 
   /*
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  TODO #9 — Guardar sesión y redirigir                             ║
-  ║                                                                    ║
-  ║  Si llegaste aquí, el login fue exitoso:                            ║
-  ║  1. Llama a guardarSesion({ ...votante, rol: 'votante' }).          ║
-  ║     El operador ... (spread) copia todas las propiedades de          ║
-  ║     "votante" y agrega la propiedad rol con valor 'votante'.         ║
-  ║  2. Cambia window.location.href a 'pages/encuestas.html'.           ║
+  ║  TODO #8 — Buscar el votante por número de documento             ║
+  ║                                                                  ║
+  ║  const votante = votantes.find(v => v.numero_documento ===       ║
+  ║    documento)                                                    ║
+  ║  Si no coincide nadie, .find() devuelve undefined.               ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  */
+  /* TU CÓDIGO AQUÍ */
+
+
+  /*
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  TODO #9 — Manejar documento no encontrado                       ║
+  ║                                                                  ║
+  ║  Si !votante, mostrar alerta:                                     ║
+  ║    'Documento no encontrado. Verifica el número e intenta de     ║
+  ║    nuevo.'                                                       ║
+  ║  y return.                                                       ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  */
+  /* TU CÓDIGO AQUÍ */
+
+
+  /*
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  TODO #10 — Guardar sesión y redirigir                           ║
+  ║                                                                  ║
+  ║  1. guardarSesion({ ...votante, rol: 'votante' })                 ║
+  ║     El spread (...votante) copia todas las propiedades del objeto ║
+  ║     votante y agrega la propiedad rol con valor 'votante'.        ║
+  ║  2. window.location.href = 'pages/encuestas.html'                ║
   ╚══════════════════════════════════════════════════════════════════╝
   */
   /* TU CÓDIGO AQUÍ */
@@ -132,10 +146,14 @@ async function ingresar() {
 
 /*
 ╔════════════════════════════════════════════════════════════════════╗
-║  TODO #10 — Conectar el botón con la función ingresar()            ║
-║                                                                      ║
-║  Usa addEventListener('click', ingresar) sobre el elemento           ║
-║  con id 'btn-ingresar'. Pasa la función sin paréntesis.              ║
+║  TODO #11 — Activar filtro de solo números al cargar              ║
+║                                                                    ║
+║  Llama a permitirSoloNumeros() pasándole el elemento del campo     ║
+║  'numero-documento'. Esta llamada va FUERA de ingresar(), para     ║
+║  que el filtro se active apenas carga la página, no solo al        ║
+║  presionar el botón.                                               ║
+║                                                                    ║
+║  permitirSoloNumeros(document.getElementById('numero-documento'))  ║
 ╚════════════════════════════════════════════════════════════════════╝
 */
 /* TU CÓDIGO AQUÍ */
@@ -143,10 +161,11 @@ async function ingresar() {
 
 /*
 ╔════════════════════════════════════════════════════════════════════╗
-║  TODO #11 — Permitir ingreso con tecla Enter                       ║
-║                                                                      ║
-║  Agrega un listener 'keydown' al elemento 'numero-documento'.        ║
-║  Si e.key === 'Enter', llama a ingresar().                           ║
+║  TODO #12 — Conectar el botón con ingresar()                      ║
+║                                                                    ║
+║  document.getElementById('btn-ingresar')                           ║
+║    .addEventListener('click', ingresar)                            ║
+║  Pasa la función sin paréntesis — no la ejecutes aquí.             ║
 ╚════════════════════════════════════════════════════════════════════╝
 */
 /* TU CÓDIGO AQUÍ */
@@ -154,14 +173,24 @@ async function ingresar() {
 
 /*
 ╔════════════════════════════════════════════════════════════════════╗
-║  TODO #12 — Redirigir automáticamente si ya hay sesión activa      ║
-║                                                                      ║
-║  Este bloque se ejecuta al cargar el archivo (fuera de funciones).   ║
-║  1. Llama a obtenerSesion() y guarda el resultado en                  ║
-║     "sesionActiva".                                                   ║
-║  2. Si existe:                                                        ║
-║     - rol 'admin'   → window.location.href = 'pages/admin-panel.html'║
-║     - cualquier otro → window.location.href = 'pages/encuestas.html' ║
+║  TODO #13 — Permitir ingreso con tecla Enter                      ║
+║                                                                    ║
+║  Agrega listener 'keydown' al campo 'numero-documento'.            ║
+║  Si e.key === 'Enter' → llama a ingresar().                        ║
+╚════════════════════════════════════════════════════════════════════╝
+*/
+/* TU CÓDIGO AQUÍ */
+
+
+/*
+╔════════════════════════════════════════════════════════════════════╗
+║  TODO #14 — Redirección automática si ya hay sesión activa        ║
+║                                                                    ║
+║  Bloque que se ejecuta al cargar el archivo (fuera de funciones):  ║
+║  1. const sesionActiva = obtenerSesion()                           ║
+║  2. Si existe:                                                     ║
+║     - rol 'admin'  → 'pages/admin-panel.html'                      ║
+║     - cualquier otro → 'pages/encuestas.html'                      ║
 ╚════════════════════════════════════════════════════════════════════╝
 */
 /* TU CÓDIGO AQUÍ */

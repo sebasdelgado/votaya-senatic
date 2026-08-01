@@ -4,254 +4,193 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VotaYa — Ingreso</title>
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #1 — Cargar Tailwind CSS y la configuración del sistema ║
-    ║                                                              ║
-    ║  Agrega DOS etiquetas <script> en este orden exacto:         ║
-    ║                                                              ║
-    ║  1. <script src="https://cdn.tailwindcss.com"></script>      ║
-    ║     Carga el motor de Tailwind CSS desde la CDN. Esto        ║
-    ║     permite usar clases como bg-acento, text-texto-muted,    ║
-    ║     font-titulo, etc. directamente en el HTML.               ║
-    ║                                                              ║
-    ║  2. <script src="js/tailwind-config.js"></script>            ║
-    ║     Carga la configuración personalizada del proyecto:        ║
-    ║     colores, tipografías y radios propios de VotaYa. Sin      ║
-    ║     este archivo, clases como bg-acento o font-titulo no      ║
-    ║     existirían — Tailwind no las conoce por defecto.          ║
-    ║                                                              ║
-    ║  El orden importa: el CDN debe cargarse primero para que      ║
-    ║  tailwind-config.js pueda usar tailwind.config = { ... }.    ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #2 — Cargar las fuentes tipográficas del proyecto      ║
-    ║                                                              ║
-    ║  Agrega estas 3 etiquetas para cargar Syne y DM Sans desde   ║
-    ║  Google Fonts:                                               ║
-    ║                                                              ║
-    ║  <link rel="preconnect" href="https://fonts.googleapis.com"/>║
-    ║  <link rel="preconnect" href="https://fonts.gstatic.com"     ║
-    ║        crossorigin/>                                         ║
-    ║  <link rel="stylesheet" href="https://fonts.googleapis.com/  ║
-    ║    css2?family=Syne:wght@600;700&family=DM+Sans:ital,        ║
-    ║    wght@0,300;0,400;0,500;1,400&display=swap"/>              ║
-    ║                                                              ║
-    ║  - Syne → font-titulo en tailwind-config.js                  ║
-    ║  - DM Sans → font-cuerpo en tailwind-config.js               ║
-    ║  Las etiquetas preconnect aceleran la carga de las fuentes.  ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
-
-    <!--
-    ╔══════════════════════════════════════════════════════════════╗
-    ║  TODO #3 — Cargar la librería de iconos Tabler               ║
-    ║                                                              ║
-    ║  Agrega este <link> para cargar los iconos de Tabler Icons:  ║
-    ║                                                              ║
-    ║  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/  ║
-    ║    @tabler/icons-webfont@latest/tabler-icons.min.css"/>      ║
-    ║                                                              ║
-    ║  Esto permite usar iconos con clases como:                   ║
-    ║    <i class="ti ti-id-badge"></i>                            ║
-    ║    <i class="ti ti-arrow-right"></i>                         ║
-    ╚══════════════════════════════════════════════════════════════╝
-    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
   </head>
 
   <!--
   ╔════════════════════════════════════════════════════════════════╗
-  ║  TODO #4 — Clases base del <body>                              ║
-  ║                                                              ║
-  ║  Agrega las siguientes clases Tailwind al <body>:              ║
+  ║  TODO #1 — Clases base del <body>                              ║
+  ║                                                                ║
+  ║  Agrega las siguientes clases al <body>:                       ║
   ║    class="font-cuerpo bg-fondo text-texto text-base            ║
   ║           leading-relaxed min-h-screen"                        ║
-  ║                                                              ║
-  ║  Qué hace cada clase:                                         ║
-  ║  - font-cuerpo      → tipografía DM Sans (definida en config) ║
-  ║  - bg-fondo         → fondo gris muy claro (#f8fafc)          ║
-  ║  - text-texto       → color de texto azul oscuro (#0c4a6e)    ║
-  ║  - text-base        → tamaño de fuente 16px                   ║
-  ║  - leading-relaxed  → interlineado 1.625                      ║
-  ║  - min-h-screen     → ocupa al menos toda la altura           ║
+  ║                                                                ║
+  ║  Qué hace cada clase:                                          ║
+  ║  - font-cuerpo      → tipografía DM Sans (definida en config)  ║
+  ║  - bg-fondo         → fondo gris muy claro (#f8fafc)           ║
+  ║  - text-texto       → color de texto azul oscuro (#0c4a6e)     ║
+  ║  - text-base        → font-size 16px                           ║
+  ║  - leading-relaxed  → line-height 1.625                        ║
+  ║  - min-h-screen     → min-height 100vh                         ║
   ╚════════════════════════════════════════════════════════════════╝
   -->
   <body>
 
     <!--
-    ╔════════════════════════════════════════════════════════════╗
-    ║  TODO #5 — Contenedor principal centrado                    ║
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  TODO #2 — Contenedor principal centrado                     ║
     ║                                                              ║
-    ║  Crea un <div> que envuelva todo el contenido visible.        ║
-    ║  Clases exactas:                                              ║
+    ║  Crea un <div> que envuelva todo el contenido visible.       ║
+    ║  Clases exactas:                                             ║
     ║    class="min-h-screen flex flex-col items-center            ║
-    ║           justify-center bg-fondo p-5"                        ║
+    ║           justify-center bg-fondo p-5"                       ║
     ║                                                              ║
-    ║  Qué hace cada clase:                                         ║
-    ║  - min-h-screen    → ocupa al menos toda la pantalla          ║
-    ║  - flex flex-col   → flexbox en dirección columna             ║
-    ║  - items-center    → centra horizontalmente                   ║
-    ║  - justify-center  → centra verticalmente                     ║
-    ║  - bg-fondo        → fondo gris muy claro                     ║
-    ║  - p-5             → padding de 20px en todos los lados       ║
-    ╚════════════════════════════════════════════════════════════╝
+    ║  - flex flex-col   → apila elementos verticalmente           ║
+    ║  - items-center    → centra horizontalmente                  ║
+    ║  - justify-center  → centra verticalmente                    ║
+    ║  - p-5             → padding 20px en todos los lados         ║
+    ╚══════════════════════════════════════════════════════════════╝
     -->
 
 
       <!--
-      ╔══════════════════════════════════════════════════════════╗
-      ║  TODO #6 — Icono del sistema                              ║
+      ╔════════════════════════════════════════════════════════════╗
+      ║  TODO #3 — Icono del sistema                               ║
       ║                                                            ║
-      ║  Agrega un <div> con el icono de credencial.               ║
-      ║  Clases exactas del div:                                    ║
-      ║    class="w-[72px] h-[72px] bg-acento rounded-[20px]      ║
+      ║  <div> con clases EXACTAS:                                 ║
+      ║    class="w-[72px] h-[72px] bg-acento rounded-[20px]       ║
       ║           flex items-center justify-center                  ║
-      ║           text-white text-4xl mb-5"                         ║
+      ║           text-white text-4xl mb-5"                        ║
       ║                                                            ║
-      ║  Dentro del div, agrega el icono:                           ║
-      ║    <i class="ti ti-id-badge"></i>                           ║
+      ║  Dentro del div:                                           ║
+      ║    <i class="ti ti-id-badge"></i>                          ║
       ║                                                            ║
-      ║  Nota: w-[72px] y h-[72px] usan valores arbitrarios        ║
+      ║  Nota: w-[72px] y rounded-[20px] son valores arbitrarios   ║
       ║  entre corchetes — Tailwind los acepta directamente.        ║
-      ╚══════════════════════════════════════════════════════════╝
+      ╚════════════════════════════════════════════════════════════╝
       -->
 
 
       <!--
-      ╔══════════════════════════════════════════════════════════╗
-      ║  TODO #7 — Título y subtítulo                             ║
+      ╔════════════════════════════════════════════════════════════╗
+      ║  TODO #4 — Título y subtítulo                              ║
       ║                                                            ║
-      ║  Agrega DOS elementos:                                      ║
-      ║                                                            ║
-      ║  1. <h1> con clases:                                        ║
+      ║  1. <h1> con clases:                                       ║
       ║       class="font-titulo font-bold text-texto              ║
       ║              text-[28px] mb-1.5 text-center"               ║
-      ║     Texto: VotaYa                                           ║
+      ║     Texto: VotaYa                                          ║
       ║                                                            ║
-      ║  2. <p> con clases:                                         ║
+      ║  2. <p> con clases:                                        ║
       ║       class="text-sm text-texto-muted mb-7 text-center"    ║
-      ║     Texto: Ingresa tu número de documento para acceder      ║
-      ║            a las votaciones                                  ║
-      ╚══════════════════════════════════════════════════════════╝
+      ║     Texto: Ingresa tu número de documento para acceder     ║
+      ║            a las votaciones                                 ║
+      ╚════════════════════════════════════════════════════════════╝
       -->
 
 
       <!--
-      ╔══════════════════════════════════════════════════════════╗
-      ║  TODO #8 — Contenedor del formulario                      ║
+      ╔════════════════════════════════════════════════════════════╗
+      ║  TODO #5 — Contenedor del formulario                       ║
       ║                                                            ║
-      ║  Crea un <div> con clases:                                  ║
-      ║    class="w-full max-w-[360px]"                             ║
+      ║  <div> con clases:                                         ║
+      ║    class="w-full max-w-[360px]"                            ║
       ║                                                            ║
-      ║  Este div limita el ancho del formulario a 360px en         ║
-      ║  pantallas grandes, pero ocupa todo el ancho en móvil.      ║
-      ╚══════════════════════════════════════════════════════════╝
+      ║  Envuelve la alerta, el campo, el botón y el enlace admin. ║
+      ║  max-w-[360px] limita el ancho en pantallas grandes.        ║
+      ╚════════════════════════════════════════════════════════════╝
       -->
 
         <!--
-        ╔════════════════════════════════════════════════════════╗
-        ║  TODO #9 — Contenedor de alertas                        ║
+        ╔══════════════════════════════════════════════════════════╗
+        ║  TODO #6 — Contenedor de alertas                         ║
         ║                                                          ║
-        ║  Agrega un <div> vacío con:                               ║
-        ║    id="alerta-login"                                      ║
-        ║    class="hidden"                                         ║
+        ║  <div> vacío con:                                        ║
+        ║    id="alerta-login"                                     ║
+        ║    class="hidden"                                        ║
         ║                                                          ║
-        ║  Empieza oculto con "hidden" (display: none de            ║
-        ║  Tailwind). La función mostrarAlerta() en app.js           ║
-        ║  reemplazará su className completo y le agregará el        ║
-        ║  contenido cuando ocurra un error. No escribas             ║
-        ║  ningún texto dentro.                                      ║
-        ╚════════════════════════════════════════════════════════╝
+        ║  "hidden" = display:none en Tailwind. mostrarAlerta()    ║
+        ║  en app.js reemplazará el className completo cuando       ║
+        ║  ocurra un error. No escribas texto dentro.              ║
+        ╚══════════════════════════════════════════════════════════╝
         -->
 
 
         <!--
-        ╔════════════════════════════════════════════════════════╗
-        ║  TODO #10 — Campo de número de documento               ║
+        ╔══════════════════════════════════════════════════════════╗
+        ║  TODO #7 — Campo de número de documento                  ║
         ║                                                          ║
-        ║  Agrega un <input> con los atributos EXACTOS:             ║
-        ║    type="text"                                            ║
-        ║    id="numero-documento"                                  ║
-        ║    placeholder="Ej: 1005234567"                           ║
-        ║    maxlength="15"                                         ║
-        ║    autocomplete="off"                                     ║
-        ║    value="1005234570"                                     ║
+        ║  <input> con atributos EXACTOS:                          ║
+        ║    type="text"                                           ║
+        ║    id="numero-documento"                                 ║
+        ║    placeholder="Ej: 1005234567"                          ║
+        ║    maxlength="15"                                        ║
+        ║    autocomplete="off"                                    ║
         ║                                                          ║
-        ║  Clases Tailwind exactas:                                  ║
-        ║    class="w-full bg-white border-2 border-borde           ║
-        ║           rounded-lg px-[18px] py-[14px] text-[22px]     ║
-        ║           font-titulo text-texto text-center              ║
-        ║           tracking-[0.08em] outline-none transition-colors║
-        ║           mb-3 focus:border-acento"                        ║
+        ║  Clases Tailwind EXACTAS:                                ║
+        ║    class="w-full bg-white border-2 border-borde          ║
+        ║           rounded-lg px-[18px] py-[14px] text-[22px]    ║
+        ║           font-titulo text-texto text-center             ║
+        ║           tracking-[0.08em] outline-none                 ║
+        ║           transition-colors mb-3 focus:border-acento"    ║
         ║                                                          ║
-        ║  IMPORTANTE — clases de interacción:                      ║
-        ║  - focus:border-acento → el borde cambia a color cian     ║
-        ║    cuando el campo está activo. Tailwind genera estas      ║
-        ║    clases en modo Play CDN sin configuración extra.        ║
-        ╚════════════════════════════════════════════════════════╝
+        ║  NOTA: el campo NO tiene value precargado en esta         ║
+        ║  versión — el usuario debe escribir su número.            ║
+        ║  focus:border-acento cambia el borde al enfocar.          ║
+        ╚══════════════════════════════════════════════════════════╝
         -->
 
 
         <!--
-        ╔════════════════════════════════════════════════════════╗
-        ║  TODO #11 — Botón de ingreso                            ║
+        ╔══════════════════════════════════════════════════════════╗
+        ║  TODO #8 — Botón de ingreso                              ║
         ║                                                          ║
-        ║  Agrega un <button> con:                                  ║
-        ║    id="btn-ingresar"                                      ║
+        ║  <button> con id="btn-ingresar" y clases EXACTAS:        ║
+        ║    class="inline-flex items-center gap-1.5 px-5 py-2.5  ║
+        ║           rounded-md font-titulo text-[13px] font-bold   ║
+        ║           cursor-pointer border-none transition           ║
+        ║           active:scale-[0.98] no-underline bg-acento     ║
+        ║           text-white hover:bg-acento-hover               ║
+        ║           hover:no-underline w-full justify-center"       ║
         ║                                                          ║
-        ║  Clases Tailwind exactas:                                  ║
-        ║    class="inline-flex items-center gap-1.5 px-5 py-2.5   ║
-        ║           rounded-md font-titulo text-[13px] font-bold    ║
-        ║           cursor-pointer border-none transition            ║
-        ║           active:scale-[0.98] no-underline bg-acento      ║
-        ║           text-white hover:bg-acento-hover                ║
-        ║           hover:no-underline w-full justify-center"        ║
+        ║  Dentro del botón:                                       ║
+        ║    <i class="ti ti-arrow-right"></i>  Ingresar a votar   ║
         ║                                                          ║
-        ║  Dentro del botón:                                        ║
-        ║    1. <i class="ti ti-arrow-right"></i>                   ║
-        ║    2. El texto:  Ingresar a votar                          ║
-        ║                                                          ║
-        ║  Nota: active:scale-[0.98] reduce el botón ligeramente    ║
-        ║  al presionarlo, dando retroalimentación táctil.           ║
-        ╚════════════════════════════════════════════════════════╝
+        ║  active:scale-[0.98] → comprime el botón al presionar.   ║
+        ╚══════════════════════════════════════════════════════════╝
         -->
 
 
         <!--
-        ╔════════════════════════════════════════════════════════╗
-        ║  TODO #12 — Enlace de acceso para administrador        ║
+        ╔══════════════════════════════════════════════════════════╗
+        ║  TODO #9 — Enlace de acceso para administrador           ║
         ║                                                          ║
-        ║  Agrega un <p> con clases:                                ║
-        ║    class="text-center mt-4 text-xs text-texto-muted"      ║
+        ║  <p> con clases:                                         ║
+        ║    class="text-center mt-4 text-xs text-texto-muted"     ║
         ║                                                          ║
-        ║  Dentro del <p>:                                          ║
-        ║    - Texto: ¿Eres administrador?                           ║
-        ║    - Un <a> con:                                           ║
-        ║        href="pages/admin-login.html"                      ║
-        ║        class="text-acento hover:underline"                ║
-        ║        texto: Acceso admin                                 ║
-        ╚════════════════════════════════════════════════════════╝
+        ║  Dentro:                                                 ║
+        ║    Texto: ¿Eres administrador?                           ║
+        ║    <a href="pages/admin-login.html"                      ║
+        ║       class="text-acento hover:underline">               ║
+        ║      Acceso admin                                        ║
+        ║    </a>                                                  ║
+        ╚══════════════════════════════════════════════════════════╝
         -->
 
 
-      <!--
-      ╔══════════════════════════════════════════════════════════╗
-      ║  TODO #13 — Enlazar los scripts JavaScript               ║
-      ║                                                            ║
-      ║  Justo antes de cerrar </body>, agrega DOS <script>         ║
-      ║  en este orden exacto:                                      ║
-      ║    <script src="js/app.js"></script>                        ║
-      ║    <script src="js/login.js"></script>                      ║
-      ║                                                            ║
-      ║  El orden importa: app.js define las funciones que          ║
-      ║  login.js necesita. js/app.js también viene vaciado con     ║
-      ║  TODOs — complétalo ANTES de probar login.js.               ║
-      ╚══════════════════════════════════════════════════════════╝
-      -->
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  TODO #10 — Enlazar los scripts JavaScript                   ║
+    ║                                                              ║
+    ║  Justo antes de cerrar </body>, en este orden exacto:        ║
+    ║    <script src="js/app.js"></script>                         ║
+    ║    <script src="js/login.js"></script>                       ║
+    ║                                                              ║
+    ║  app.js debe ir primero — define las funciones que login.js  ║
+    ║  necesita. js/app.js también viene vaciado con TODOs:        ║
+    ║  complétalo ANTES de probar login.js.                        ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
 
   </body>
 </html>
