@@ -21,9 +21,39 @@
   <body class="font-cuerpo bg-fondo text-texto text-base leading-relaxed min-h-screen">
     <div class="min-h-screen flex flex-col items-center justify-center bg-fondo p-5">
       <div class="w-[72px] h-[72px] bg-acento rounded-[20px] flex items-center justify-center text-white text-4xl mb-5">
+        <i class="ti ti-id-badge"></i>
+      </div>
+      <h1 class="font-titulo font-bold text-texto text-[28px] mb-1.5 text-center">VotaYa</h1>
+      <p class="text-sm text-texto-muted mb-7 text-center">
+        Ingresa tu número de documento para acceder a las votaciones
+      </p>
+      <div class="w-full max-w-[360px]">
+        <div id="alerta-login" class="hidden"></div>
+        
+        <input
+          type="text"
+          id="numero-documento"
+          class="w-full bg-white border-2 border-borde rounded-lg px-[18px] py-[14px] text-[22px] font-titulo text-texto text-center tracking-[0.08em] outline-none transition-colors mb-3 focus:border-acento"
+          placeholder="Ej: 1005234567"
+          maxlength="15"
+          autocomplete="off"
+        />
+        <button
+          id="btn-ingresar"
+          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md font-titulo text-[13px] font-bold cursor-pointer border-none transition active:scale-[0.98] no-underline bg-acento text-white hover:bg-acento-hover hover:no-underline w-full justify-center"
+        >
+          <i class="ti ti-arrow-right"></i> Ingrese a votar
+        </button>
 
+        <p class="text-center mt-4 text-xs text-texto-muted">
+          ¿Eres administrador?
+          <a href="pages/admin-login.html" class="text-acento hover:underline">Acceso admin</a>
+        </p>
       </div>
     </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
 
    
   </body>
