@@ -1,51 +1,20 @@
 // app.js — Funciones compartidas del sistema VotaYa
-//
-// ════════════════════════════════════════════════════════════════════════
-//  HU-01 — Login Votante
-//
-//  Completa SOLO las funciones marcadas con TODO en este sprint.
-//  Son las que login.js necesita directamente, más sus dependencias.
-//
-//  Funciones a completar:
-//    obtenerSesion(), guardarSesion(), obtenerJSON()
-//    mostrarAlerta(), ocultarAlerta()
-//    esSoloNumeros(), esLongitudDocumentoValida(), permitirSoloNumeros()
-//
-//  El resto de funciones llega ya completo — pertenece a pantallas futuras.
-// ════════════════════════════════════════════════════════════════════════
 
+// TODO: En la fase de backend, reemplazar BASE_URL por la ruta real del servidor PHP
 const BASE_URL = '../datos';
 
 // ── Sesión ────────────────────────────────────────────────────────────────────
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #1 — Leer la sesión guardada                               ║
-║                                                                  ║
-║  Devolver el objeto guardado en sessionStorage, o null.           ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  1. sessionStorage.getItem('votaya_usuario') → string JSON o null ║
-║  2. Si existe (truthy) → JSON.parse(datos)                        ║
-║     Si no existe → null                                           ║
-║  Pista: usa el operador ternario: condicion ? A : B               ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
+// TODO: En backend, la sesión se manejará con $_SESSION en PHP
+// Por ahora se simula con sessionStorage del navegador
+
 function obtenerSesion() {
-  /* TU CÓDIGO AQUÍ */
+  const datos = sessionStorage.getItem('votaya_usuario');
+  return datos ? JSON.parse(datos) : null;
 }
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #2 — Guardar la sesión                                     ║
-║                                                                  ║
-║  Guardar el objeto "usuario" en sessionStorage como JSON.         ║
-║  Usa sessionStorage.setItem('votaya_usuario',                     ║
-║    JSON.stringify(usuario))                                       ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
 function guardarSesion(usuario) {
-  /* TU CÓDIGO AQUÍ */
+  sessionStorage.setItem('votaya_usuario', JSON.stringify(usuario));
 }
 
 function cerrarSesion() {
@@ -71,91 +40,44 @@ function requiereAdmin() {
 
 // ── Fetch simulado ────────────────────────────────────────────────────────────
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #3 — Obtener datos desde un archivo JSON simulado          ║
-║                                                                  ║
-║  Recibe el nombre de un archivo (sin extensión), hace fetch a    ║
-║  BASE_URL/archivo.json y devuelve los datos. Si falla → null.    ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  1. try: const respuesta = await fetch(`${BASE_URL}/...`)         ║
-║     Usa backticks (`) para insertar variables con ${}             ║
-║  2. if (!respuesta.ok) throw new Error(...)                       ║
-║  3. return await respuesta.json()                                 ║
-║  4. catch: console.error(error); return null                      ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
+// TODO: En backend, estas funciones harán fetch a archivos .php en lugar de .json
+// Ejemplo: fetch('../api/encuestas.php') en vez de fetch('../datos/encuestas.json')
+
 async function obtenerJSON(archivo) {
   try {
-    /* TU CÓDIGO AQUÍ */
+    const respuesta = await fetch(`${BASE_URL}/${archivo}.json`);
+    if (!respuesta.ok) throw new Error(`Error al cargar ${archivo}`);
+    return await respuesta.json();
   } catch (error) {
-    /* TU CÓDIGO AQUÍ */
+    console.error(error);
+    return null;
   }
 }
 
 // ── Utilidades ────────────────────────────────────────────────────────────────
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #4 — Validar que un valor contenga solo dígitos            ║
-║                                                                  ║
-║  Devuelve true si "valor" contiene únicamente números (0-9),     ║
-║  false si tiene letras, espacios u otros caracteres.              ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  Usa una expresión regular con el método .test():                 ║
-║    /^\d+$/.test(valor)                                            ║
-║  - ^ → inicio del string                                          ║
-║  - \d → cualquier dígito (0-9)                                    ║
-║  - + → uno o más                                                  ║
-║  - $ → fin del string                                             ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
+function iniciales(nombre, apellido) {
+  return `${nombre.charAt(0)}${apellido.charAt(0)}`.toUpperCase();
+}
+
+// Valida que un valor contenga solo dígitos (usado en documento, número de lista, etc.)
 function esSoloNumeros(valor) {
-  /* TU CÓDIGO AQUÍ */
+  return /^\d+$/.test(valor);
 }
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #5 — Filtrar caracteres no numéricos en tiempo real        ║
-║                                                                  ║
-║  Dependencia interna de esSoloNumeros y usada directamente en    ║
-║  login.js. Escucha el evento 'input' del campo y elimina         ║
-║  automáticamente cualquier carácter que no sea número.            ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  Agrega un addEventListener('input', ...) al parámetro "input".  ║
-║  Dentro del listener, reemplaza el valor del campo:               ║
-║    this.value = this.value.replace(/\D/g, '')                     ║
-║  - \D → cualquier carácter que NO sea dígito                      ║
-║  - /g → reemplaza TODAS las ocurrencias, no solo la primera       ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
+// Filtra en tiempo real los caracteres no numéricos mientras el usuario escribe
 function permitirSoloNumeros(input) {
-  /* TU CÓDIGO AQUÍ */
+  input.addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '');
+  });
 }
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #6 — Validar longitud del documento                        ║
-║                                                                  ║
-║  Devuelve true si "documento" tiene entre 6 y 15 caracteres.     ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  Usa documento.length y compara con >= 6 && <= 15.               ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
-function esLongitudDocumentoValida(documento) {
-  /* TU CÓDIGO AQUÍ */
-}
-
-// Valida formato de correo electrónico — se usará en sprints futuros
+// Valida que un valor tenga formato de correo electrónico (usuario@dominio.tld)
 function esCorreoValido(valor) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
 }
 
-// Valida que una fecha (YYYY-MM-DD) sea posterior a hoy — sprints futuros
+// Valida que una fecha (YYYY-MM-DD) sea posterior a hoy
 function esFechaFutura(fechaStr) {
   if (!fechaStr) return false;
   const fecha = new Date(fechaStr + 'T00:00:00');
@@ -165,7 +87,7 @@ function esFechaFutura(fechaStr) {
   return fecha > hoy;
 }
 
-// Valida que una fecha no sea futura (ej. fecha de nacimiento) — sprints futuros
+// Valida que una fecha (YYYY-MM-DD) sea real y no futura (ej: fecha de nacimiento)
 function esFechaPasadaValida(fechaStr) {
   if (!fechaStr) return false;
   const fecha = new Date(fechaStr + 'T00:00:00');
@@ -175,7 +97,13 @@ function esFechaPasadaValida(fechaStr) {
   return fecha <= hoy;
 }
 
-// Determina si una encuesta está cerrada por estado o por fecha — sprints futuros
+// Valida que el número de documento tenga una longitud razonable (igual criterio que el login)
+function esLongitudDocumentoValida(documento) {
+  return documento.length >= 6 && documento.length <= 15;
+}
+
+// Una encuesta está cerrada si el admin la cerró manualmente o si ya venció su fecha_fin,
+// sin depender de un proceso de backend que actualice el campo `estado` automáticamente
 function encuestaEstaCerrada(encuesta) {
   if (encuesta.estado === 'cerrada') return true;
   const hoy = new Date();
@@ -184,78 +112,17 @@ function encuestaEstaCerrada(encuesta) {
   return fin < hoy;
 }
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #7 — Mostrar una alerta en pantalla                        ║
-║                                                                  ║
-║  Buscar el elemento por id, asignarle clases Tailwind según el   ║
-║  tipo, escribir el icono + mensaje, y hacerlo visible.           ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  1. document.getElementById(elementoId) → si !el, return         ║
-║  2. Usa "variantes" (ya definido abajo) para las clases de color  ║
-║  3. Elige el icono:                                               ║
-║       'error' → 'alert-circle'                                    ║
-║       'exito' → 'circle-check'                                    ║
-║       otro    → 'info-circle'                                     ║
-║  4. el.className = `flex items-start gap-2.5 px-4 py-3           ║
-║       rounded-md text-[13px] mb-4 border                         ║
-║       ${variantes[tipo] || variantes.error}`                      ║
-║  5. el.innerHTML = `<i class="ti ti-ICONO                         ║
-║       text-base mt-px shrink-0"></i> MENSAJE`                     ║
-║                                                                  ║
-║  IMPORTANTE: las variantes tienen strings estáticos completos     ║
-║  porque Tailwind Play CDN no detecta clases armadas por           ║
-║  concatenación de strings en JS.                                  ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
-function mostrarAlerta(elementoId, mensaje, tipo = 'error') {
-  const variantes = {
-    error:  'bg-error-fondo text-error-texto border-error-borde',
-    exito:  'bg-exito-fondo text-exito-texto border-exito-borde',
-    info:   'bg-acento-claro text-acento border-acento-borde',
-    alerta: 'bg-alerta-fondo text-alerta-texto border-alerta-borde',
-  };
-  /* TU CÓDIGO AQUÍ */
+// ── Foto de candidato ─────────────────────────────────────────────────────────
+
+const TIPOS_FOTO_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const FOTO_MAX_BYTES = 2 * 1024 * 1024; // 2MB
+
+// Valida que el archivo subido sea una imagen de un tipo y tamaño permitidos
+function esImagenValida(archivo) {
+  return TIPOS_FOTO_PERMITIDOS.includes(archivo.type) && archivo.size <= FOTO_MAX_BYTES;
 }
 
-/*
-╔══════════════════════════════════════════════════════════════════╗
-║  TODO #8 — Ocultar una alerta                                    ║
-║                                                                  ║
-║  Buscar el elemento por id y, si existe, ocultarlo agregando     ║
-║  la clase "hidden" de Tailwind (display:none).                   ║
-║                                                                  ║
-║  Cómo hacerlo:                                                   ║
-║  1. document.getElementById(elementoId)                           ║
-║  2. Si existe: el.classList.add('hidden')                         ║
-║                                                                  ║
-║  Nota: classList.add preserva las demás clases, a diferencia de  ║
-║  el.style.display = 'none'. Cuando mostrarAlerta vuelva a        ║
-║  ejecutarse, reemplazará el className completo sin conflictos.    ║
-╚══════════════════════════════════════════════════════════════════╝
-*/
-function ocultarAlerta(elementoId) {
-  /* TU CÓDIGO AQUÍ */
-}
-
-function mostrarCargando(contenedorId, mensaje = 'Cargando...') {
-  const el = document.getElementById(contenedorId);
-  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-loader"></i> ${mensaje}</div>`;
-}
-
-function mostrarVacio(contenedorId, mensaje = 'No hay datos disponibles.') {
-  const el = document.getElementById(contenedorId);
-  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-inbox"></i><br>${mensaje}</div>`;
-}
-
-// ── Topbar ────────────────────────────────────────────────────────────────────
-
-function iniciales(nombre, apellido) {
-  return `${nombre.charAt(0)}${apellido.charAt(0)}`.toUpperCase();
-}
-
-// Muestra foto del candidato o sus iniciales — se usará en sprints futuros
+// Muestra la foto del candidato en el elemento avatar, o sus iniciales si no tiene foto
 function renderizarAvatar(elemento, nombre, apellido, foto) {
   if (!elemento) return;
   if (foto) {
@@ -268,21 +135,6 @@ function renderizarAvatar(elemento, nombre, apellido, foto) {
     elemento.textContent = iniciales(nombre, apellido);
   }
 }
-
-function renderizarTopbar(esAdmin = false) {
-  const sesion = obtenerSesion();
-  if (!sesion) return;
-  const topbarUsuario = document.getElementById('topbar-usuario');
-  const topbarAvatar  = document.getElementById('topbar-avatar');
-  if (topbarUsuario) {
-    topbarUsuario.textContent = esAdmin ? 'Administrador' : `${sesion.nombre} ${sesion.apellido}`;
-  }
-  if (topbarAvatar) {
-    topbarAvatar.textContent = esAdmin ? 'AD' : iniciales(sesion.nombre, sesion.apellido);
-  }
-}
-
-// ── Fecha ─────────────────────────────────────────────────────────────────────
 
 function formatearFecha(fechaStr) {
   if (!fechaStr) return '';
@@ -299,16 +151,61 @@ function calcularEdad(fechaNacimiento) {
   return edad;
 }
 
-// ── Foto de candidato ─────────────────────────────────────────────────────────
+function mostrarAlerta(elementoId, mensaje, tipo = 'error') {
+  const el = document.getElementById(elementoId);
+  if (!el) return;
+  // Variantes con strings completos y estáticos: Tailwind no reconoce clases armadas por concatenación
+  const variantes = {
+    error:  'bg-error-fondo text-error-texto border-error-borde',
+    exito:  'bg-exito-fondo text-exito-texto border-exito-borde',
+    info:   'bg-acento-claro text-acento border-acento-borde',
+    alerta: 'bg-alerta-fondo text-alerta-texto border-alerta-borde',
+  };
+  const icono = tipo === 'error' ? 'alert-circle' : tipo === 'exito' ? 'circle-check' : 'info-circle';
+  el.className = `flex items-start gap-2.5 px-4 py-3 rounded-md text-[13px] mb-4 border ${variantes[tipo] || variantes.error}`;
+  el.innerHTML = `<i class="ti ti-${icono} text-base mt-px shrink-0"></i> ${mensaje}`;
+}
 
-const TIPOS_FOTO_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const FOTO_MAX_BYTES = 2 * 1024 * 1024;
+function ocultarAlerta(elementoId) {
+  const el = document.getElementById(elementoId);
+  if (el) el.classList.add('hidden');
+}
 
-function esImagenValida(archivo) {
-  return TIPOS_FOTO_PERMITIDOS.includes(archivo.type) && archivo.size <= FOTO_MAX_BYTES;
+function mostrarCargando(contenedorId, mensaje = 'Cargando...') {
+  const el = document.getElementById(contenedorId);
+  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-loader"></i> ${mensaje}</div>`;
+}
+
+function mostrarVacio(contenedorId, mensaje = 'No hay datos disponibles.') {
+  const el = document.getElementById(contenedorId);
+  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-inbox"></i><br>${mensaje}</div>`;
+}
+
+// ── Topbar ────────────────────────────────────────────────────────────────────
+
+function renderizarTopbar(esAdmin = false) {
+  const sesion = obtenerSesion();
+  if (!sesion) return;
+
+  const topbarUsuario = document.getElementById('topbar-usuario');
+  const topbarAvatar  = document.getElementById('topbar-avatar');
+
+  if (topbarUsuario) {
+    topbarUsuario.textContent = esAdmin
+      ? 'Administrador'
+      : `${sesion.nombre} ${sesion.apellido}`;
+  }
+  if (topbarAvatar) {
+    topbarAvatar.textContent = esAdmin
+      ? 'AD'
+      : iniciales(sesion.nombre, sesion.apellido);
+  }
 }
 
 // ── Votos (simulado en localStorage) ─────────────────────────────────────────
+
+// TODO: En backend, los votos se guardarán en MySQL con INSERT INTO votos
+// y la verificación se hará con SELECT COUNT(*) FROM votos WHERE usuario_id=? AND encuesta_id=?
 
 function obtenerVotosLocales() {
   const datos = localStorage.getItem('votaya_votos');
