@@ -3,6 +3,9 @@
 // TODO: En la fase de backend, reemplazar BASE_URL por la ruta real del servidor PHP
 const BASE_URL = '../datos';
 
+// Los botones, badges, cards, etc. usan las clases de componente definidas en
+// css/componentes.css (.btn, .badge, .card...); acá en JS solo se arma el HTML.
+
 // ── Sesión ────────────────────────────────────────────────────────────────────
 
 // TODO: En backend, la sesión se manejará con $_SESSION en PHP
@@ -114,14 +117,6 @@ function encuestaEstaCerrada(encuesta) {
 
 // ── Foto de candidato ─────────────────────────────────────────────────────────
 
-const TIPOS_FOTO_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const FOTO_MAX_BYTES = 2 * 1024 * 1024; // 2MB
-
-// Valida que el archivo subido sea una imagen de un tipo y tamaño permitidos
-function esImagenValida(archivo) {
-  return TIPOS_FOTO_PERMITIDOS.includes(archivo.type) && archivo.size <= FOTO_MAX_BYTES;
-}
-
 // Muestra la foto del candidato en el elemento avatar, o sus iniciales si no tiene foto
 function renderizarAvatar(elemento, nombre, apellido, foto) {
   if (!elemento) return;
@@ -154,16 +149,17 @@ function calcularEdad(fechaNacimiento) {
 function mostrarAlerta(elementoId, mensaje, tipo = 'error') {
   const el = document.getElementById(elementoId);
   if (!el) return;
-  // Variantes con strings completos y estáticos: Tailwind no reconoce clases armadas por concatenación
+  // Variante con strings completos y estáticos: ni Tailwind ni componentes.css
+  // reconocen clases armadas por concatenación
   const variantes = {
-    error:  'bg-error-fondo text-error-texto border-error-borde',
-    exito:  'bg-exito-fondo text-exito-texto border-exito-borde',
-    info:   'bg-acento-claro text-acento border-acento-borde',
-    alerta: 'bg-alerta-fondo text-alerta-texto border-alerta-borde',
+    error:  'alerta-error',
+    exito:  'alerta-exito',
+    info:   'alerta-info',
+    alerta: 'alerta-alerta',
   };
   const icono = tipo === 'error' ? 'alert-circle' : tipo === 'exito' ? 'circle-check' : 'info-circle';
-  el.className = `flex items-start gap-2.5 px-4 py-3 rounded-md text-[13px] mb-4 border ${variantes[tipo] || variantes.error}`;
-  el.innerHTML = `<i class="ti ti-${icono} text-base mt-px shrink-0"></i> ${mensaje}`;
+  el.className = `alerta ${variantes[tipo] || variantes.error}`;
+  el.innerHTML = `<i class="ti ti-${icono}"></i> ${mensaje}`;
 }
 
 function ocultarAlerta(elementoId) {
@@ -173,33 +169,80 @@ function ocultarAlerta(elementoId) {
 
 function mostrarCargando(contenedorId, mensaje = 'Cargando...') {
   const el = document.getElementById(contenedorId);
-  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-loader"></i> ${mensaje}</div>`;
+  if (el) el.innerHTML = `<div class="cargando"><i class="ti ti-loader"></i> ${mensaje}</div>`;
 }
 
 function mostrarVacio(contenedorId, mensaje = 'No hay datos disponibles.') {
   const el = document.getElementById(contenedorId);
-  if (el) el.innerHTML = `<div class="text-center text-texto-muted p-10 text-sm"><i class="ti ti-inbox"></i><br>${mensaje}</div>`;
+  if (el) el.innerHTML = `<div class="vacio"><i class="ti ti-inbox"></i><br>${mensaje}</div>`;
 }
 
-// ── Topbar ────────────────────────────────────────────────────────────────────
+// ── Topbar y sidebar (armados una sola vez aquí, en vez de repetir el mismo
+//    bloque de nav/aside en cada página) ────────────────────────────────────
 
-function renderizarTopbar(esAdmin = false) {
+function renderizarTopbarVotante() {
   const sesion = obtenerSesion();
   if (!sesion) return;
+  const contenedor = document.getElementById('topbar');
+  if (!contenedor) return;
 
-  const topbarUsuario = document.getElementById('topbar-usuario');
-  const topbarAvatar  = document.getElementById('topbar-avatar');
+  contenedor.innerHTML = `
+    <nav class="h-topbar-h bg-acento flex items-center justify-between px-6 sticky top-0 z-40 shrink-0">
+      <span class="font-titulo text-xl font-bold text-white">Vota<span class="text-sky-300">Ya</span></span>
+      <div class="flex items-center gap-3">
+        <div class="avatar w-8 h-8 text-xs bg-sky-500">${iniciales(sesion.nombre, sesion.apellido)}</div>
+        <span class="text-sm text-borde">${sesion.nombre} ${sesion.apellido}</span>
+        <button id="btn-cerrar-sesion" class="btn-salir">
+          <i class="ti ti-logout"></i> Salir
+        </button>
+      </div>
+    </nav>`;
+}
 
-  if (topbarUsuario) {
-    topbarUsuario.textContent = esAdmin
-      ? 'Administrador'
-      : `${sesion.nombre} ${sesion.apellido}`;
+const NAV_ADMIN = [
+  { grupo: 'Principal', href: 'admin-panel.html', icon: 'layout-dashboard', texto: 'Panel' },
+  { grupo: 'Gestión',   href: 'admin-encuesta-nueva.html', icon: 'plus', texto: 'Nueva encuesta' },
+  { href: 'admin-candidatos.html', icon: 'user-star', texto: 'Candidatos' },
+  { href: 'admin-votantes.html', icon: 'id-badge', texto: 'Votantes' },
+];
+
+function renderizarLayoutAdmin(paginaActiva) {
+  const topbar = document.getElementById('topbar');
+  if (topbar) {
+    topbar.innerHTML = `
+      <nav class="h-topbar-h bg-acento flex items-center justify-between px-6 fixed top-0 left-0 right-0 z-40">
+        <div class="flex items-center gap-3.5">
+          <span class="font-titulo text-xl font-bold text-white">Vota<span class="text-sky-300">Ya</span></span>
+          <span class="badge text-xs bg-white/15 text-white border-white/30">Administrador</span>
+        </div>
+      </nav>`;
   }
-  if (topbarAvatar) {
-    topbarAvatar.textContent = esAdmin
-      ? 'AD'
-      : iniciales(sesion.nombre, sesion.apellido);
+
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+
+  let enlaces = '';
+  for (let i = 0; i < NAV_ADMIN.length; i++) {
+    const item = NAV_ADMIN[i];
+    const activo = item.href === paginaActiva;
+    const clases = activo
+      ? 'flex items-center gap-2.5 px-3.5 py-2 mx-2 my-px rounded-md text-sm no-underline bg-acento-claro text-acento font-medium'
+      : 'flex items-center gap-2.5 px-3.5 py-2 mx-2 my-px rounded-md text-sm text-texto-suave no-underline hover:bg-fondo-2 hover:text-texto';
+    const grupo = item.grupo
+      ? `<p class="pt-5 px-3 pb-2 text-[10px] font-medium text-texto-muted uppercase tracking-wide">${item.grupo}</p>`
+      : '';
+    enlaces += `${grupo}<a href="${item.href}" class="${clases}"><i class="ti ti-${item.icon} text-[17px] shrink-0"></i> ${item.texto}</a>`;
   }
+
+  sidebar.innerHTML = `
+    <aside class="w-sidebar-w bg-white border-r border-borde fixed top-topbar-h left-0 bottom-0 flex flex-col overflow-y-auto z-30 max-md:hidden">
+      ${enlaces}
+      <div class="mt-auto p-3 border-t border-borde-suave">
+        <button id="btn-cerrar-sesion" class="btn btn-chico btn-peligro w-full justify-center">
+          <i class="ti ti-logout"></i> Cerrar sesión
+        </button>
+      </div>
+    </aside>`;
 }
 
 // ── Votos (simulado en localStorage) ─────────────────────────────────────────
@@ -214,7 +257,12 @@ function obtenerVotosLocales() {
 
 function yaVoto(usuarioId, encuestaId) {
   const votos = obtenerVotosLocales();
-  return votos.some(v => v.usuario_id === usuarioId && v.encuesta_id === encuestaId);
+  for (let i = 0; i < votos.length; i++) {
+    if (votos[i].usuario_id === usuarioId && votos[i].encuesta_id === encuestaId) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function registrarVotoLocal(usuarioId, encuestaId, opcionId) {
@@ -231,9 +279,20 @@ function registrarVotoLocal(usuarioId, encuestaId, opcionId) {
 
 function contarVotosPorOpcion(encuestaId, opciones) {
   const votos = obtenerVotosLocales();
-  const votosFiltrados = votos.filter(v => v.encuesta_id === encuestaId);
-  return opciones.map(op => ({
-    ...op,
-    votos: votosFiltrados.filter(v => v.opcion_id === op.id).length
-  }));
+
+  const votosFiltrados = [];
+  for (let i = 0; i < votos.length; i++) {
+    if (votos[i].encuesta_id === encuestaId) votosFiltrados.push(votos[i]);
+  }
+
+  const resultado = [];
+  for (let i = 0; i < opciones.length; i++) {
+    const op = opciones[i];
+    let conteo = 0;
+    for (let j = 0; j < votosFiltrados.length; j++) {
+      if (votosFiltrados[j].opcion_id === op.id) conteo++;
+    }
+    resultado.push({ ...op, votos: conteo });
+  }
+  return resultado;
 }
