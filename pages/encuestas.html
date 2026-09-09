@@ -14,6 +14,23 @@
 </head>
 <body class="pagina flex flex-col">
 
+  <div id="topbar"></div>
+
+  <div class="flex-1 flex justify-center py-8 px-4">
+    <div class="w-full max-w-[960px]">
+      <div class="mb-6">
+        <h2 class="font-titulo font-bold text-texto text-xl mb-1">Encuestas disponibles</h2>
+        <p class="text-sm text-texto-muted">Participa en las votaciones activas de tu institución</p>
+      </div>
+
+      <div id="lista-encuestas">
+        <div class="cargando"><i class="ti ti-loader"></i> Cargando encuestas...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/encuestas.js"></script>
  
 </body>
 </html>
